@@ -3,27 +3,23 @@ class Kinematics:
 
     # ==== Single unknown solvers ====
 
-    def solve_x(self, x0=None, v0=None, a=None, t=None, x=None, v=None): # x و v اضافی را برای سازگاری می پذیرد
-        # x = x0 + v0*t + 0.5*a*t**2
+    def solve_x(self, x0=None, v0=None, a=None, t=None, x=None, v=None):
         if x0 is not None and v0 is not None and a is not None and t is not None:
             return x0 + v0 * t + 0.5 * a * t ** 2
         return None
 
-    def solve_x0(self, x=None, v0=None, a=None, t=None, x0=None, v=None): # x0 و v اضافی را برای سازگاری می پذیرد
-        # x0 = x - (v0*t + 0.5*a*t**2)
+    def solve_x0(self, x=None, v0=None, a=None, t=None, x0=None, v=None):
         if x is not None and v0 is not None and a is not None and t is not None:
             return x - (v0 * t + 0.5 * a * t ** 2)
         return None
 
-    # حل v (سرعت نهایی)
     def solve_v(self, v0=None, a=None, t=None, x=None, x0=None, v=None):
         # v = v0 + a*t
         if v0 is not None and a is not None and t is not None:
             return v0 + a * t
         return None
 
-    # حل v0 (سرعت اولیه)
-    def solve_v0(self, v=None, a=None, t=None, x=None, x0=None, v0=None): # v0 اضافی را برای سازگاری می پذیرد
+    def solve_v0(self, v=None, a=None, t=None, x=None, x0=None, v0=None):
         if v is not None and a is not None and t is not None:
             return v - a * t
 
@@ -31,8 +27,7 @@ class Kinematics:
             return (x - x0 - 0.5 * a * t ** 2) / t
         return None
 
-    # حل a (شتاب)
-    def solve_a(self, v=None, v0=None, t=None, x=None, x0=None, a=None): # a اضافی را برای سازگاری می پذیرد
+    def solve_a(self, v=None, v0=None, t=None, x=None, x0=None, a=None):
         if v is not None and v0 is not None and t is not None and t != 0:
             return (v - v0) / t
 
@@ -40,7 +35,7 @@ class Kinematics:
             return 2 * (x - x0 - v0 * t) / (t ** 2)
         return None
 
-    def solve_t(self, v=None, v0=None, a=None, x=None, x0=None, t=None): # t اضافی را برای سازگاری می پذیرد
+    def solve_t(self, v=None, v0=None, a=None, x=None, x0=None, t=None):
         if v is not None and v0 is not None and a is not None and a != 0:
             return (v - v0) / a
         if a == 0:
